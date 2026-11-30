@@ -1,4 +1,8 @@
-<div class="alert alert--{{ .level }}">
+<div class="alert alert--{{ .level }} dismissible"
+      data-dismissible-id="{{ .id }}"
+      data-dismissible-expiration="24"
+      data-dismissible-use-session="true"
+      aria-hidden="true">
   <div class="container">
     <div class="alert__content">
       <p class="alert__title" role="heading" aria-level="1">{{ .title | safeHTML }}</p>
@@ -24,5 +28,7 @@
         </a>
       {{ end -}}
     {{ end }}
+
+    <button class="close button-close" type="button" aria-label="{{ i18n "commons.close" }}" aria-expanded="false" aria-controls="{{ .id }}"></button>
   </div>
 </div>
