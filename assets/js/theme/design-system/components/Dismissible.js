@@ -8,7 +8,6 @@ window.osuny.Dismissible = function (element) {
 
     this.shouldUseSession = element.getAttribute('data-dismissible-use-session') === "true";
 
-    console.log(this.shouldUseSession)
     this.storage = this.shouldUseSession ? window.sessionStorage : window.localStorage;
 
     this.expirationDuration = 1000 * 60 * 60 * expirationInHours;
@@ -54,13 +53,13 @@ window.osuny.Dismissible.prototype.open = function () {
 
 window.osuny.Dismissible.prototype.isDismissed = function () {
     try {
-        return this.isExpired()
+        return this.isStillDismissed()
     } catch (e) {
         return false;
     }
 };
 
-window.osuny.Dismissible.prototype.isExpired = function () {
+window.osuny.Dismissible.prototype.isStillDismissed = function () {
     var closedTime = this.storage.getItem(this.storageKey),
         currentTime = new Date().getTime(),
         isExpired = false;
