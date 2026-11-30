@@ -1,10 +1,14 @@
+{{ $is_repeating := gt .time_slots 1 }}
 {{ $is_selection := eq .mode "selection" }}
+{{ $with_hours := ne .layout "agenda" }}
 
-{{/*  show hours if outside agenda and not in selection mode  */}}
-{{ $with_hours := and (ne .layout "agenda") (not $is_selection) }}
+{{ if $is_selection }}
+  {{/*  show hours if outside agenda and not in selection mode  */}}
+  {{ $with_hours = not $is_repeating }}
 
-{{/*  ignore repeating state if event is in selection mode  */}}
-{{ $is_repeating := (and (gt .time_slots 1) (not $is_selection)) }}
+  {{/*  ignore repeating state if event is in selection mode  */}}
+  {{ $is_repeating = false }}
+{{ end }}
 
 {{ partial "commons/item/schedule.html" (dict
   "dates" .dates
