@@ -1,8 +1,7 @@
 {{ $is_repeating := gt .time_slots 1 }}
-{{ $is_selection := eq .mode "selection" }}
 {{ $with_hours := ne .layout "agenda" }}
 
-{{ if $is_selection }}
+{{ if eq .mode "selection" }}
   {{/*  show hours if outside agenda and not in selection mode  */}}
   {{ $with_hours = not $is_repeating }}
 
