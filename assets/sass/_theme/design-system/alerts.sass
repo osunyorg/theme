@@ -10,11 +10,12 @@
                 padding-top: 0
 
 .alert
-    padding-top: var(--grid-gutter)
-    padding-bottom: var(--grid-gutter)
-    .container
+    &__content
         display: flex
         gap: var(--grid-gutter)
+        padding-top: var(--grid-gutter)
+        padding-bottom: var(--grid-gutter)
+        position: relative
         @include media-breakpoint-down(desktop)
             flex-direction: column
         @include media-breakpoint-up(desktop)
@@ -29,13 +30,17 @@
         --color-text: #{$alert-danger-color} // Update color text to handle links color and decoration inside rich text
         background: $alert-danger-background
         color: $alert-danger-color
-        display: flex
-        flex-direction: column
-        justify-content: center
-        min-height: 70vh
-        position: relative
         .button
             @extend .button--reversed
+        @include media-breakpoint-down(desktop)
+            .alert__content
+                padding-top: $spacing-6
+                padding-bottom: $spacing-6
+        @include media-breakpoint-up(desktop)
+            .alert__content
+                padding-top: $spacing-7
+                padding-bottom: $spacing-7
+
     &--warning
         --color-text: #{$alert-warning-color}
         background: $alert-warning-background
@@ -49,9 +54,7 @@
         .button
             @extend .button--alt
     &.dismissible
-        > .container
-            position: relative
         .button-close
             position: absolute
-            right: var(--grid-gutter)
             top: 0
+            right: 0
