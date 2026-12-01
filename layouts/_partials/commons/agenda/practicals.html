@@ -6,7 +6,8 @@
       {{ safeHTML .Params.notes }}
     </div>
   </div>
-  {{ with .Params.header_cta }}
-    {{ partial "header/cta.html" . }}
+  {{ $display_header_cta := not (and .Params.dates.archive site.Params.events.single.hide_archive_hero_button) }}
+  {{ if $display_header_cta }}
+    {{ partial "header/cta.html" .Params.header_cta }}
   {{ end }}
 </div>
