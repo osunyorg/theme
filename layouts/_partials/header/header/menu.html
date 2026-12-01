@@ -1,5 +1,5 @@
 {{ $primary := .primary }}
-{{ $has_i18n := partial "commons/menu/helpers/HasI18n" . }}
+{{ $has_i18n := partial "commons/menu/helpers/HasI18n" }}
 
 {{ if or $primary.items $has_i18n }}
   {{ partial "header/button.html" }}
@@ -7,7 +7,7 @@
     {{ partial "commons/menu.html" (dict
       "kind" "primary"
       "has_i18n" $has_i18n
-      "context" .
+      "context" .context
     ) }}
   </div>
 {{ end }}
