@@ -11,24 +11,25 @@
           {{ .content | safeHTML }}
         </div>
       </div>
-
-      {{ with .button }}
-        {{ if .title }}
-          {{- $title := .title | safeHTML -}}
-          <a href="{{ .url }}"
-            class="button"
-            {{ if .target_blank }}
-              title="{{ i18n "commons.link.blank_aria" (dict "Title" $title) }}"
-              target="_blank"
-              rel="noreferrer noopener"
-            {{ else }}
-              title="{{ $title }}"
-            {{ end }}
-            >
-            {{- $title -}}
-          </a>
-        {{ end -}}
-      {{ end }}
+      <div class="alert__action">
+        {{ with .button }}
+          {{ if .title }}
+            {{- $title := .title | safeHTML -}}
+            <a href="{{ .url }}"
+              class="button"
+              {{ if .target_blank }}
+                title="{{ i18n "commons.link.blank_aria" (dict "Title" $title) }}"
+                target="_blank"
+                rel="noreferrer noopener"
+              {{ else }}
+                title="{{ $title }}"
+              {{ end }}
+              >
+              {{- $title -}}
+            </a>
+          {{ end -}}
+        {{ end }}
+      </div>
 
       <button class="close button-close" type="button" aria-label="{{ i18n "commons.close" }}" aria-expanded="false" aria-controls="{{ .id }}"></button>
     </div>
