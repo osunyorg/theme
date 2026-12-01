@@ -1,7 +1,3 @@
-{{ $display_header_cta := true }}
-{{ if and .Params.dates.archive site.Params.events.single.hide_archive_hero_button }}
-  {{ $display_header_cta = false }}
-{{ end }}
 
 <div class="event-practicals" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
   <h2>{{ i18n (printf "agenda.access.partical_informations") }}</h2>
@@ -11,6 +7,7 @@
       {{ safeHTML .Params.notes }}
     </div>
   </div>
+  {{ $display_header_cta := not (and .Params.dates.archive site.Params.events.single.hide_archive_hero_button) }}
   {{ if $display_header_cta }}
     {{ partial "header/cta.html" .Params.header_cta }}
   {{ end }}
