@@ -11,9 +11,9 @@
           {{ .content | safeHTML }}
         </div>
       </div>
-      <div class="alert__action">
-        {{ with .button }}
-          {{ if .title }}
+      {{ with .button }}
+        {{ if .title }}
+          <div class="alert__action">
             {{- $title := .title | safeHTML -}}
             <a href="{{ .url }}"
               class="button"
@@ -27,9 +27,9 @@
               >
               {{- $title -}}
             </a>
-          {{ end -}}
-        {{ end }}
-      </div>
+          </div>
+        {{ end -}}
+      {{ end }}
 
       <button class="close button-close" type="button" aria-label="{{ i18n "commons.close" }}" aria-expanded="false" aria-controls="{{ .id }}"></button>
     </div>
