@@ -6,6 +6,10 @@ window.osuny.Dismissible = function (element) {
     var id = element.getAttribute('data-dismissible-id'),
         expirationInHours = element.getAttribute('data-dismissible-expiration') || 24;
 
+    this.shouldUseSession = element.getAttribute('data-dismissible-use-session') === "true";
+
+    this.storage = this.shouldUseSession ? window.sessionStorage : window.localStorage;
+
     this.expirationDuration = 1000 * 60 * 60 * expirationInHours;
     this.storageKey = 'osuny-popup-dismissed:' + id;
     this.closeButton = this.element.querySelector('.close');
@@ -14,6 +18,7 @@ window.osuny.Dismissible = function (element) {
 
 window.osuny.Dismissible.prototype._init = function () {
     this._listen();
+
     if (this.isDismissed()) {
         this.close();
     } else {
@@ -29,7 +34,7 @@ window.osuny.Dismissible.prototype.onClickCloseButton = function () {
     var currentTime = new Date().getTime();
 
     try {
-        window.localStorage.setItem(this.storageKey, currentTime);
+        this.storage.setItem(this.storageKey, currentTime);
     } catch (e) {
         // everything's fine
     }
@@ -48,14 +53,14 @@ window.osuny.Dismissible.prototype.open = function () {
 
 window.osuny.Dismissible.prototype.isDismissed = function () {
     try {
-        return this.isExpired()
+        return this.isStillDismissed()
     } catch (e) {
         return false;
     }
 };
 
-window.osuny.Dismissible.prototype.isExpired = function () {
-    var closedTime = window.localStorage.getItem(this.storageKey),
+window.osuny.Dismissible.prototype.isStillDismissed = function () {
+    var closedTime = this.storage.getItem(this.storageKey),
         currentTime = new Date().getTime(),
         isExpired = false;
 

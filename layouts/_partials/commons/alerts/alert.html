@@ -1,28 +1,37 @@
-<div class="alert alert--{{ .level }}">
+<div class="alert alert--{{ .level }} dismissible"
+      data-dismissible-id="{{ .id }}"
+      data-dismissible-expiration="24"
+      data-dismissible-use-session="true"
+      aria-hidden="true">
   <div class="container">
     <div class="alert__content">
-      <p class="alert__title" role="heading" aria-level="1">{{ .title | safeHTML }}</p>
-      <div class="rich-text">
-        {{ .content | safeHTML }}
+      <div class="alert__text">
+        <p class="alert__title" role="heading" aria-level="1">{{ .title | safeHTML }}</p>
+        <div class="rich-text">
+          {{ .content | safeHTML }}
+        </div>
       </div>
-    </div>
+      {{ with .button }}
+        {{ if .title }}
+          <div class="alert__action">
+            {{- $title := .title | safeHTML -}}
+            <a href="{{ .url }}"
+              class="button"
+              {{ if .target_blank }}
+                title="{{ i18n "commons.link.blank_aria" (dict "Title" $title) }}"
+                target="_blank"
+                rel="noreferrer noopener"
+              {{ else }}
+                title="{{ $title }}"
+              {{ end }}
+              >
+              {{- $title -}}
+            </a>
+          </div>
+        {{ end -}}
+      {{ end }}
 
-    {{ with .button }}
-      {{ if .title }}
-        {{- $title := .title | safeHTML -}}
-        <a href="{{ .url }}"
-          class="button"
-          {{ if .target_blank }}
-            title="{{ i18n "commons.link.blank_aria" (dict "Title" $title) }}"
-            target="_blank"
-            rel="noreferrer noopener"
-          {{ else }}
-            title="{{ $title }}"
-          {{ end }}
-          >
-          {{- $title -}}
-        </a>
-      {{ end -}}
-    {{ end }}
+      <button class="close button-close" type="button" aria-label="{{ i18n "commons.close" }}" aria-expanded="false" aria-controls="{{ .id }}"></button>
+    </div>
   </div>
 </div>
