@@ -1,0 +1,7 @@
+{{ $class := printf "alert alert--%s" .level }}
+
+{{ if site.Params.alert.dismissible.active }}
+  {{ $class := printf "%s dismissible" $class }}
+{{ end }}
+
+{{ return $class }}
