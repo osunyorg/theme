@@ -1,16 +1,16 @@
 {{ $class := partial "commons/alerts/alert/helpers/GetClass" . }}
 
 <div class="{{ $class }}"
-      {{ if site.Params.alert.dismissible.active }}
-        data-dismissible-id="{{ .id }}"
-        data-dismissible-expiration="{{ site.Params.alert.dismissible.duration }}"
-        data-dismissible-use-session="{{ site.Params.alert.dismissible.use_session }}"
-        aria-hidden="true"
-      {{ end }}>
+    {{ if site.Params.alert.dismissible.active }}
+      data-dismissible-id="{{ .id }}"
+      data-dismissible-expiration="{{ site.Params.alert.dismissible.duration }}"
+      data-dismissible-use-session="{{ site.Params.alert.dismissible.use_session }}"
+      aria-hidden="true"
+    {{ end }}>
   <div class="container">
     <div class="alert__content">
       {{ partial "commons/alerts/alert/text.html" . }}
-      {{ partial "commons/alerts/alert/actions.html" . }}
+      {{ partial "commons/alerts/alert/action.html" . }}
 
       {{ if site.Params.alert.dismissible.active }}
         {{ partial "commons/alerts/alert/close.html" . }}

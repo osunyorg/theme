@@ -11,6 +11,7 @@
 
 .alert
     &__content
+        align-items: start
         display: flex
         gap: var(--grid-gutter)
         padding-top: var(--grid-gutter)
@@ -18,12 +19,6 @@
         position: relative
         @include media-breakpoint-down(desktop)
             flex-direction: column
-        @include media-breakpoint-up(desktop)
-            align-items: center
-            .alert__text
-                flex: 1
-            .alert__action
-                width: columns(4)
 
     &__title
         @include h2
@@ -61,8 +56,22 @@
 
     &.dismissible
         .button-close
-            position: absolute
-            top: 0
-            right: 0
-            &::after
-                font-size: pxToRem(20)
+            @include button-reset
+            @include meta
+            @include icon(close-large-line, after)
+
+    @include media-breakpoint-up(desktop)
+        &--without-button
+            .alert__text
+                display: flex
+                .alert__title
+                    width: columns(4)
+                .rich-text
+                    width: columns(7)
+
+        &--with-button
+            .alert__content
+                .alert__text
+                    flex: 1
+                .alert__action
+                    width: columns(4)
