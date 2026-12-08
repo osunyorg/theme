@@ -40,6 +40,11 @@
             .alert__content
                 padding-top: $spacing-7
                 padding-bottom: $spacing-7
+            &.dismissible
+                .button-close
+                    top: var(--grid-gutter)
+                    right: 0
+                    position: absolute
 
     &--warning
         --color-text: #{$alert-warning-color}
@@ -54,13 +59,6 @@
         color: $alert-info-color
         .button
             @extend .button--alt
-
-    &.dismissible
-        .button-close
-            @include button-reset
-            @include meta
-            @include icon-block(close-large-line, after)
-            margin-left: auto
 
     @include media-breakpoint-down(desktop)
         &.dismissible
