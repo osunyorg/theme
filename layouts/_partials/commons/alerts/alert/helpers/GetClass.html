@@ -1,0 +1,13 @@
+{{ $class := printf "alert alert--%s" .level }}
+
+{{ if .button }}
+  {{ $class = printf "%s alert--with-button" $class }}
+{{ else }}
+  {{ $class = printf "%s alert--without-button" $class }}
+{{ end }}
+
+{{ if site.Params.alert.dismissible.active }}
+  {{ $class = printf "%s dismissible" $class }}
+{{ end }}
+
+{{ return $class }}

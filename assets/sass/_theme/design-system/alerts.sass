@@ -10,41 +10,75 @@
                 padding-top: 0
 
 .alert
-    padding-top: var(--grid-gutter)
-    padding-bottom: var(--grid-gutter)
-    .container
+    border-bottom: var(--border-width) solid var(--color-border)
+    &__content
+        align-items: start
         display: flex
         gap: var(--grid-gutter)
+        padding-top: var(--grid-gutter)
+        padding-bottom: var(--grid-gutter)
+        position: relative
         @include media-breakpoint-down(desktop)
             flex-direction: column
-        @include media-breakpoint-up(desktop)
-            align-items: center
-            .rich-text
-                width: columns(8)
+
     &__title
         @include h2
         + .rich-text
             margin-top: $spacing-1
+
     &--danger
         --color-text: #{$alert-danger-color} // Update color text to handle links color and decoration inside rich text
         background: $alert-danger-background
         color: $alert-danger-color
-        display: flex
-        flex-direction: column
-        justify-content: center
-        min-height: 70vh
-        position: relative
         .button
             @extend .button--reversed
+        @include media-breakpoint-down(desktop)
+            .alert__content
+                padding-top: $spacing-6
+                padding-bottom: $spacing-6
+        @include media-breakpoint-up(desktop)
+            .alert__content
+                padding-top: $spacing-7
+                padding-bottom: $spacing-7
+            &.dismissible
+                .button-close
+                    top: var(--grid-gutter)
+                    right: 0
+                    position: absolute
+
     &--warning
         --color-text: #{$alert-warning-color}
         background: $alert-warning-background
         color: $alert-warning-color
         .button
             @extend .button--reversed
+
     &--info
         --color-text: #{$alert-info-color}
         background: $alert-info-background
         color: $alert-info-color
         .button
             @extend .button--alt
+
+    @include media-breakpoint-down(desktop)
+        &.dismissible
+            .button-close
+                position: absolute
+                right: 0
+                top: $spacing-1
+
+    @include media-breakpoint-up(desktop)
+        &--without-button
+            .alert__text
+                display: flex
+                .alert__title
+                    width: columns(4)
+                .rich-text
+                    width: columns(7)
+
+        &--with-button
+            .alert__content
+                .alert__text
+                    width: columns(7)
+                .alert__action
+                    width: columns(4)
