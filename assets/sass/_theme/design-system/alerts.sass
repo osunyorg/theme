@@ -10,6 +10,7 @@
                 padding-top: 0
 
 .alert
+    border-bottom: var(--border-width) solid var(--color-border)
     &__content
         align-items: start
         display: flex
@@ -58,7 +59,15 @@
         .button-close
             @include button-reset
             @include meta
-            @include icon(close-large-line, after)
+            @include icon-block(close-large-line, after)
+            margin-left: auto
+
+    @include media-breakpoint-down(desktop)
+        &.dismissible
+            .button-close
+                position: absolute
+                right: 0
+                top: $spacing-1
 
     @include media-breakpoint-up(desktop)
         &--without-button
@@ -72,6 +81,6 @@
         &--with-button
             .alert__content
                 .alert__text
-                    flex: 1
+                    width: columns(7)
                 .alert__action
                     width: columns(4)
