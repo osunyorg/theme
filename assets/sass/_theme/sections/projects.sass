@@ -166,3 +166,14 @@
                 width: columns(6)
             .hero-text
                 width: columns(6)
+
+.projects__section
+    .taxonomies-persons
+        @extend .taxonomies-section
+
+    @include media-breakpoint-up(desktop)
+        &:not(.full-width)
+            .taxonomies-projects
+                padding-left: offset(4)
+            ul.projects
+                padding-left: offset(4)
