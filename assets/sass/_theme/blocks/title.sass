@@ -27,7 +27,7 @@
             position: absolute
             inset: 0
         // When collapse is closed
-        &:has([aria-expanded="false"])
+        &:not(.is-open)
             &:nth-last-child(2)
                 margin-bottom: var(--block-space-y)
                 &::after
@@ -38,14 +38,14 @@
                 display: block
                 margin-top: $spacing-2
                 order: 3
-                @include media-breakpoint-up(md)
+                @include media-breakpoint-up(desktop)
                     margin-top: $spacing-3
             + .collapse
                 display: none
         // When collapse is opened
-        &:has([aria-expanded="true"])
+        &.is-open
             @include icon(arrow-up-s-line, before)
-        &:has([aria-expanded="false"]) + .collapse + &
+        &:not(.is-open) + .collapse + &
             margin-top: 0
 
         @include in-page-without-sidebar

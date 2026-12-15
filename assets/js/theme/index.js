@@ -23,6 +23,7 @@ import './design-system/components/search';
 import './design-system/components/Dismissible';
 import './design-system/font';
 
+import './blocks/collapseTitle';
 import './blocks/keyFigures';
 import './blocks/timeline';
 import './blocks/videos';
