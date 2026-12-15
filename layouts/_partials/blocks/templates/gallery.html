@@ -22,9 +22,13 @@
           >
           {{- range .images }}
             {{ partial "commons/image/figure.html" (dict
-              "image" .image
-              "sizes" $sizes
-              "with_lightbox" $with_lightbox
+              "image" (dict 
+                "alt" .image.alt
+                "id" .image.id
+                "credit" .image.credit
+                "text" .text
+              )
+              "sizes" site.Params.image_sizes.blocks.image
             ) }}
           {{ end -}}
         </div>
