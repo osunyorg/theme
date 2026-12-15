@@ -9,8 +9,8 @@ window.osuny.CollapseTitle.prototype = Object.create(window.osuny.Extendable.pro
 window.osuny.CollapseTitle.prototype.toggle = function () {
     window.osuny.Extendable.prototype.toggle.call(this);
     
-    this.buttons.forEach(function(button) {
-        button.parentElement.classList[this.state.opened ? 'add' : 'remove']('is-open')
+    this.buttons.forEach(function (button) {
+        button.parentElement.classList[this.state.opened ? 'add' : 'remove']('is-open');
     }.bind(this));
 };
 window.osuny.page.registerComponent({
