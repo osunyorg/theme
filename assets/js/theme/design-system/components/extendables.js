@@ -122,6 +122,6 @@ window.osuny.Extendable.prototype.closeSiblings = function () {
 
 window.osuny.page.registerComponent({
     name: 'extendable',
-    selector: '.extendable, .collapse',
+    selector: '.extendable',
     klass: window.osuny.Extendable
 });
