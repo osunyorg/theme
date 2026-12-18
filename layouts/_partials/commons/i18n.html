@@ -11,17 +11,25 @@
   <li class="i18n-{{ $layout }} {{ $position }}-i18n has-children">
     {{ with $languages }}
       {{ $language := cond (eq $position "footer") site.Language.Label site.Language }}
-      
       {{ if $first_letters }}
         {{ $language = site.Language.Name }}
       {{ end }}
 
-      {{ partial (printf "commons/i18n/layouts/%s.html" $layout) (dict
-        "language" $language
-        "translations" $translations
-        "position" $position
-        "first_letters" $first_letters
-      ) }}
+      {{ if eq $layout "dropdown" }}
+        {{ partial "commons/i18n/layouts/dropdown.html" (dict
+          "language" $language
+          "translations" $translations
+          "position" $position
+          "first_letters" $first_letters
+        ) }}
+      {{ else }}
+        {{ partial "commons/i18n/layouts/inline.html" (dict
+          "language" $language
+          "translations" $translations
+          "position" $position
+          "first_letters" $first_letters
+        ) }}
+      {{ end }}
     {{ end }}
   </li>
 {{ end }}
