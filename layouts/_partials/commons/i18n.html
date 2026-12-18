@@ -3,32 +3,25 @@
 {{ $site_lang := "" }}
 {{ $url := "" }}
 {{ $position := .position }}
-{{ $dropdown_class := "dropdown-menu dropdown-languages" }}
-{{ $dropdown_attributes := "" }}
 {{ $languages := site.Home.AllTranslations }}
-
-{{ if eq $position "footer" }}
-  {{ $dropdown_class = printf "%s extendable" $dropdown_class }}
-  {{ $dropdown_attributes = "data-extendable-auto-close='true'" }}
-{{ end }}
+{{ $layout := index site.Params.i18n.layout $position }}
+{{ $first_letters := site.Params.i18n.first_letters }}
 
 {{ if gt (len $languages) 1 }}
-  <li class="i18n-dropdown {{ $position }}-i18n has-children">
+  <li class="i18n-{{ $layout }} {{ $position }}-i18n has-children">
     {{ with $languages }}
       {{ $language := cond (eq $position "footer") site.Language.Label site.Language }}
-      <span
-        role="button"
-        aria-controls="{{ $position }}-i18n-list"
-        aria-expanded="false"
-        aria-label="{{ i18n "commons.accessibility.menu_lang" }}"
-        tabindex="0">
-          {{- $language -}}
-      </span>
-      <div class="{{ $dropdown_class }}" id="{{ $position }}-i18n-list" {{ $dropdown_attributes | safeHTMLAttr }}>
-        {{ partial "commons/i18n/list.html" (dict
-          "translations" $translations
-        ) }}
-      </div>
+      
+      {{ if $first_letters }}
+        {{ $language = site.Language.Name }}
+      {{ end }}
+
+      {{ partial (printf "commons/i18n/layouts/%s.html" $layout) (dict
+        "language" $language
+        "translations" $translations
+        "position" $position
+        "first_letters" $first_letters
+      ) }}
     {{ end }}
   </li>
 {{ end }}

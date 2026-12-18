@@ -1,0 +1,23 @@
+{{ $position := .position }}
+{{ $dropdown_class := "dropdown-menu dropdown-languages" }}
+{{ $dropdown_attributes := "" }}
+
+{{ if eq $position "footer" }}
+  {{ $dropdown_class = printf "%s extendable" $dropdown_class }}
+  {{ $dropdown_attributes = "data-extendable-auto-close='true'" }}
+{{ end }}
+
+<span
+  role="button"
+  aria-controls="{{ $position }}-i18n-list"
+  aria-expanded="false"
+  aria-label="{{ i18n "commons.accessibility.menu_lang" }}"
+  tabindex="0">
+    {{- .language -}}
+</span>
+<div class="{{ $dropdown_class }}" id="{{ $position }}-i18n-list" {{ $dropdown_attributes | safeHTMLAttr }}>
+  {{ partial "commons/i18n/list.html" (dict
+    "translations" .translations
+    "first-letters" .first_letters
+  ) }}
+</div>

@@ -1,4 +1,6 @@
 {{ $translations := .translations }}
+{{ $first_letters := .first_letters}}
+
 <ul>
   {{ range site.Home.AllTranslations }}
     {{ $language := .Language }}
@@ -11,7 +13,11 @@
     {{ if not (eq $language site.Language) }}
       <li>
         <a href="{{ $url }}" lang="{{ $language }}" hreflang="{{ $language }}">
-          {{- $language.Label -}}
+          {{ if $first_letters }}
+            {{- $language.Name -}}
+          {{ else }}
+            {{- $language.Label -}}
+          {{ end }}
         </a>
       </li>
     {{ end }}
