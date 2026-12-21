@@ -64,22 +64,35 @@ window.osuny.Extendable.prototype.a11yFocus = function (button) {
 window.osuny.Extendable.prototype.toggle = function (opened, fromOutside) {
     this.state.opened = typeof opened !== 'undefined' ? opened : !this.state.opened;
 
-    if (this.state.opened && this.options.closeSiblings) {
-        this.closeSiblings();
+    if (this.state.opened) {
+        this.open(fromOutside);
+    } else {
+        this.close(fromOutside);
     }
 
     this.setButtonAriaExpanded();
+    this.dispatchOpeningEvents();
+};
 
-    if (!this.state.opened && this.state.openedByButton && !fromOutside) {
+window.osuny.Extendable.prototype.open = function (fromOutside) {
+    if (this.options.closeSiblings) {
+        this.closeSiblings();
+    }
+
+    if (this.options.focusFirst) {
+        this.focusFirstElement();
+    }
+
+    this.element.classList.add('is-opened');
+};
+
+window.osuny.Extendable.prototype.close = function (fromOutside) {
+    if (this.state.openedByButton && !fromOutside) {
         this.state.openedByButton.focus();
         this.state.openedByButton = null;
     }
 
-    if (this.state.opened && this.options.focusFirst) {
-        this.focusFirstElement();
-    }
-
-    this.dispatchOpeningEvents();
+    this.element.classList.remove('is-opened');
 };
 
 window.osuny.Extendable.prototype.dispatchOpeningEvents = function () {
